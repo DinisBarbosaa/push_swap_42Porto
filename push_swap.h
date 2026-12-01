@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vicarauj <vicarauj@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sotto <sotto@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:07:41 by vicarauj          #+#    #+#             */
-/*   Updated: 2026/11/30 14:42:57 by vicarauj         ###   ########.fr       */
+/*   Updated: 2026/12/01 22:20:28 by sotto            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,20 @@ typedef struct s_stack
 	t_moves	*moves;
 }	t_stack;
 
+##OPERATIONS
+void	swap(t_stack *stack);
+void	push(t_stack *from, t_stack *to);
+void	rotate(t_stack *stack);
+void	reverse_rotate(t_stack *stack);
 
+##PARSING
+int		isdigit(char c);
+size_t	ft_strlen(const char *s);
+int		ft_strcmp(const char *s1, const char *s2);
+char	*ft_strdup(const char *s);
+char	*ft_substr(const char *s, unsigned int start, size_t len);
+void	parse_flags(int argc, char **argv, t_flags *flags);
+void	parse_args(int argc, char **argv, t_stack *stack, t_stack *stack_b);
 
 #define MAX_INT 2147483647
 #define MIN_INT -2147483648
