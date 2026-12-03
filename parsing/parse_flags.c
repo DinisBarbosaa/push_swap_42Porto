@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parse_flags.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sotto <sotto@student.42.fr>                +#+  +:+       +#+        */
+/*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 10:02:10 by vicarauj          #+#    #+#             */
-/*   Updated: 2026/12/01 22:20:25 by sotto            ###   ########.fr       */
+/*   Updated: 2026/12/03 13:24:55 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	parse_flags(int argc, char **argv, t_flags *flags)
 {

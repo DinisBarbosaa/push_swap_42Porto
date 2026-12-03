@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parse_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sotto <sotto@student.42.fr>                +#+  +:+       +#+        */
+/*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 10:02:10 by vicarauj          #+#    #+#             */
-/*   Updated: 2026/12/01 22:20:27 by sotto            ###   ########.fr       */
+/*   Updated: 2026/12/03 14:00:13 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-int isdigit(char c)
+int ft_isdigit(char c)
 {
     if (c >= '0' && c <= '9')
         return 1;

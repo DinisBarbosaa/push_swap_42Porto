@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vicarauj <vicarauj@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 10:16:07 by vicarauj          #+#    #+#             */
-/*   Updated: 2026/11/30 12:04:25 by vicarauj         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:05:33 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	swap(t_stack *stack)
 {
@@ -19,7 +19,7 @@ void	swap(t_stack *stack)
 	t_node	*second;
 
 	if (!stack || !stack->top || !stack->top->next)
-		return (NULL);
+		return ; // nao podemos retornar NULL e uma void funct
 	first = stack->top;
 	second = stack->top->next;
 	temp = second->next;

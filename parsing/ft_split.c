@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vicarauj <vicarauj@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 09:59:20 by vicarauj          #+#    #+#             */
-/*   Updated: 2026/11/30 10:02:20 by vicarauj         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:14:25 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static size_t	ft_countwords(char const *s, char c)
 {
@@ -36,15 +36,22 @@ static size_t	ft_countwords(char const *s, char c)
 static char	*ft_wordlen(char const *s, char c)
 {
 	size_t	len;
+	size_t	i;
 	char	*result;
 
 	len = 0;
 	while (s[len] && s[len] != c)
 		len++;
-	result = (char *)malloc((len + 1) * sizeof(char));
+	result = malloc(sizeof(char) * (len + 1));
 	if (!result)
 		return (NULL);
-	ft_strlcpy(result, s, len + 1);
+	i = 0;
+	while (i < len)
+	{
+		result[i] = s[i];
+		i++;
+	}
+	result[i] = '\0';
 	return (result);
 }
 
@@ -95,4 +102,19 @@ char	**ft_split(char const *s, char c)
 	}
 	result[j] = NULL;
 	return (result);
+}
+
+void	free_split(char **split)
+{
+	size_t	i;
+
+	if (!split)
+		return ;
+	i = 0;
+	while (split[i])
+	{
+		free(split[i]);
+		i++;
+	}
+	free(split);
 }
