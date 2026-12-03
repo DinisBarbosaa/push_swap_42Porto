@@ -6,7 +6,7 @@
 /*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 10:16:07 by vicarauj          #+#    #+#             */
-/*   Updated: 2026/12/03 14:05:33 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/03 15:19:08 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	swap(t_stack *stack)
 	t_node	*second;
 
 	if (!stack || !stack->top || !stack->top->next)
-		return ; // nao podemos retornar NULL e uma void funct
+		return ;
 	first = stack->top;
 	second = stack->top->next;
 	temp = second->next;

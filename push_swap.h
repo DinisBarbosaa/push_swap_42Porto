@@ -6,7 +6,7 @@
 /*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:07:41 by vicarauj          #+#    #+#             */
-/*   Updated: 2026/12/03 14:00:02 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/03 15:20:41 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ char		**ft_split(char const *s, char c);
 void		free_split(char **split);
 int			process_arg(t_stack *stack, t_stack *stack_b, char *arg);
 
-void	error_exit(t_stack *stack_a, t_stack *stack_b);
+void		error_exit(t_stack *stack_a, t_stack *stack_b);
 
 #define MAX_INT 2147483647
 #define MIN_INT -2147483648
