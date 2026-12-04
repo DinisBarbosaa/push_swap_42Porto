@@ -6,13 +6,12 @@
 /*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:24:23 by dinis             #+#    #+#             */
-/*   Updated: 2026/12/03 13:35:13 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/03 22:38:12 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "../push_swap.h"
-
 
 static void	free_stack(t_stack *stack)
 {
