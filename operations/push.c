@@ -6,7 +6,7 @@
 /*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 10:16:02 by vicarauj          #+#    #+#             */
-/*   Updated: 2026/12/03 13:25:15 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/12 00:07:30 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,5 +30,7 @@ void	push(t_stack *src, t_stack *dest)
 	else
 		dest->bottom = temp;
 	dest->top = temp;
-	dest->top->prev = NULL;
+	dest->top->prev = NULL
+	src->size--;
+	dest->size++;
 }

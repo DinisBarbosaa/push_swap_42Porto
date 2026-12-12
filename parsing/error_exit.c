@@ -6,32 +6,11 @@
 /*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:24:23 by dinis             #+#    #+#             */
-/*   Updated: 2026/12/04 09:39:40 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/12 00:04:31 by dinis            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-static void	free_stack(t_stack *stack)
-{
-	t_node	*current;
-	t_node	*next;
-
-	if (!stack)
-		return ;
-	current = stack->top;
-	while (current)
-	{
-		next = current->next;
-		free(current);
-		current = next;
-	}
-	free(stack->moves);
-	stack->top = NULL;
-	stack->bottom = NULL;
-	stack->moves = NULL;
-	stack->size = 0;
-}
 
 void	error_exit(t_stack *stack_a, t_stack *stack_b)
 {
