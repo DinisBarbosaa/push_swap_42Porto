@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
+/*   By: sotto <sotto@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:05:44 by vicarauj          #+#    #+#             */
-/*   Updated: 2026/12/03 22:40:01 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/14 02:37:22 by sotto            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,6 @@ static void	add_words(t_stack *stack, t_stack *stack_b, char **args)
 void	parse_args(int argc, char **argv, t_stack *stack, t_stack *stack_b)
 {
 	int		i;
-	int		j;
 	char	**args;
 
 	if (!stack || !stack_b)
@@ -75,18 +74,8 @@ void	parse_args(int argc, char **argv, t_stack *stack, t_stack *stack_b)
 		args = ft_split(argv[i], ' ');
 		if (!args)
 			error_exit(stack, stack_b);
-		j = 0;
-		while (args[j])
-		{
-			if (process_arg(stack, stack_b, args[j]))
-			{
-				free_split(args);
-				error_exit(stack, stack_b);
-			}
-			j++;
-		}
+		add_words(stack, stack_b, args);
 		free_split(args);
 		i++;
 	}
 }
-

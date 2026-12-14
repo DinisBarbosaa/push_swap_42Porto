@@ -1,12 +1,12 @@
 # **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
-#    MAKEFILE                                           :+:      :+:    :+:    #
+#    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: dinis <dinis@student.42.fr>                +#+  +:+       +#+         #
+#    By: sotto <sotto@student.42.fr>                +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 13:36:06 by dinis             #+#    #+#              #
-#    Updated: 2026/12/03 13:38:26 by dinis            ###   ########.fr        #
+#    Updated: 2026/12/14 02:37:12 by sotto            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,9 +15,24 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -I.
 
-SRCS = $(wildcard *.c) \
-       $(wildcard parsing/*.c) \
-       $(wildcard operations/*.c)
+SRCS = main.c \
+	parsing/error_exit.c \
+	parsing/ft_atol.c \
+	parsing/ft_split.c \
+	parsing/parse_args.c \
+	parsing/parse_flags.c \
+	parsing/parse_utils.c \
+	operations/ops_push.c \
+	operations/ops_reverse.c \
+	operations/ops_rotate.c \
+	operations/ops_swap.c \
+	operations/push.c \
+	operations/reverse_rotate.c \
+	operations/rotate.c \
+	operations/swap.c \
+	stack/stack_check.c \
+	stack/stack_utils.c \
+	sorting/simple_sort.c \
 
 OBJS = $(SRCS:.c=.o)
 
