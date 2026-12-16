@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dinis <dinis@student.42.fr>                +#+  +:+       +#+        */
+/*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 09:58:02 by dinis             #+#    #+#             */
-/*   Updated: 2026/12/04 09:58:04 by dinis            ###   ########.fr       */
+/*   Updated: 2026/12/16 15:05:38 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,18 @@
 
 void	stack_init(t_stack *stack)
 {
+	int	i;
+	
 	stack->top = NULL;
 	stack->bottom = NULL;
 	stack->size = 0;
 	stack->moves = NULL;
+	i = 0;
+	while (i < OP_COUNT)
+	{
+		stack->ops[i] = 0;
+		i++;
+	}
 }
 
 t_node	*new_node(int value)

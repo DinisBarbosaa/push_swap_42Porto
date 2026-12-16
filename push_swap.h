@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sotto <sotto@student.42.fr>                +#+  +:+       +#+        */
+/*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 02:33:43 by sotto             #+#    #+#             */
-/*   Updated: 2026/12/14 02:37:24 by sotto            ###   ########.fr       */
+/*   Updated: 2026/12/16 15:06:30 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,29 @@ typedef struct s_flags
 {
 	int	verbose;
 	int	color;
+}	t_flags;
+
+typedef enum e_op
+{
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR,
+	OP_COUNT
+}	t_op;
+
+typedef struct s_flags
+{
+	int	verbose;
+	int	color;
+	int	bench;
 }	t_flags;
 
 typedef struct s_moves
@@ -49,6 +72,7 @@ typedef struct s_stack
 	t_node	*bottom;
 	int		size;
 	t_moves	*moves;
+	int		ops[OP_COUNT];
 }	t_stack;
 
 void	swap(t_stack *stack);
@@ -57,7 +81,10 @@ void	rotate(t_stack *stack);
 void	reverse_rotate(t_stack *stack);
 
 int		ft_isdigit(char c);
-size_t	ft_strlen(const char *s);
+size_t	ft_strlen(const void	bench_str(const char *s);
+void	bench_nbr(long n);
+void	bench_percent(double disorder);
+void	print_bench(t_stack *a, t_stack *b, double disorder, const char *strat);char *s);
 int		ft_strcmp(const char *s1, const char *s2);
 char	*ft_strdup(const char *s);
 char	*ft_substr(const char *s, unsigned int start, size_t len);
@@ -74,6 +101,7 @@ void	add_back(t_stack *stack, t_node *node);
 void	free_stack(t_stack *stack);
 int		has_duplicate(t_stack *stack, int value);
 int		is_sorted(t_stack *stack);
+double	compute_disorder(t_stack *stack);
 
 void	sa(t_stack *a);
 void	sb(t_stack *b);
@@ -86,6 +114,11 @@ void	rr(t_stack *a, t_stack *b);
 void	rra(t_stack *a);
 void	rrb(t_stack *b);
 void	rrr(t_stack *a, t_stack *b);
+
+void	bench_str(const char *s);
+void	bench_nbr(long n);
+void	bench_percent(double disorder);
+void	print_bench(t_stack *a, t_stack *b, double disorder, const char *strat);
 
 void	simple_sort(t_stack *a, t_stack *b);
 
