@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atol.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sotto <sotto@student.42.fr>                +#+  +:+       +#+        */
+/*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 02:17:57 by sotto             #+#    #+#             */
-/*   Updated: 2026/12/14 02:37:12 by sotto            ###   ########.fr       */
+/*   Updated: 2026/12/16 09:20:59 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,11 @@ long	ft_atol(const char *str)
         i++;
     }
     while (ft_isdigit(str[i]))
-    {
-        result = result * 10 + (str[i] - '0');
-        i++;
-    }
+	{
+	result = result * 10 + (str[i] - '0');
+	if (result > (long)MAX_INT + 1)
+		return (sign * ((long)MAX_INT + 2));
+	i++;
+	}
     return (result * sign);
 }
