@@ -6,7 +6,7 @@
 /*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 02:33:43 by sotto             #+#    #+#             */
-/*   Updated: 2026/12/16 15:06:30 by dinbarbo         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:13:05 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@
 # include <limits.h>
 # include <unistd.h>
 
+# define SIMPLE_LIMIT 0.2
+# define MEDIUM_LIMIT 0.5
 # define MAX_INT 2147483647
 # define MIN_INT -2147483648
 
@@ -62,6 +64,7 @@ typedef struct s_moves
 typedef struct s_node
 {
 	int				value;
+	int				index;
 	struct s_node	*next;
 	struct s_node	*prev;
 }	t_node;
@@ -121,5 +124,9 @@ void	bench_percent(double disorder);
 void	print_bench(t_stack *a, t_stack *b, double disorder, const char *strat);
 
 void	simple_sort(t_stack *a, t_stack *b);
+void	medium_sort(t_stack *a, t_stack *b);
+void	complex_sort(t_stack *a, t_stack *b)
+void	adaptive_sort(t_stack *a, t_stack *b);
+
 
 #endif
