@@ -6,7 +6,7 @@
 /*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:42:49 by dinbarbo          #+#    #+#             */
-/*   Updated: 2026/12/03 15:59:30 by dinbarbo         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:45:05 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,12 +42,3 @@ int is_valid_number(char *arg)
 	
 }
 
-static int	add_to_stack(t_stack *stack,int value)
-{
-	
-}
-
-int process_arg(t_stack *stack, t_stack *stack_b, char *arg)
-{
-	
-}

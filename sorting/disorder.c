@@ -6,7 +6,7 @@
 /*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:35:50 by dinbarbo          #+#    #+#             */
-/*   Updated: 2026/12/16 14:59:55 by dinbarbo         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:55:47 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ double	compute_disorder(t_stack *stack)
 	while (node)
 	{
 		mistake += count_mistakes(node);
+        node = node->next;
 	}
 	total_pairs = (long)stack->size * (stack->size - 1) / 2;
 	return ((double)mistake / total_pairs);

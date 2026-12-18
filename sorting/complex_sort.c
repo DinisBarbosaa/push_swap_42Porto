@@ -6,24 +6,11 @@
 /*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:50:46 by dinbarbo          #+#    #+#             */
-/*   Updated: 2026/12/18 14:39:29 by dinbarbo         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:47:17 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-static int	stack_len(t_node *stack)
-{
-	int	len;
-
-	len = 0;
-	while (stack)
-	{
-		len++;
-		stack = stack->next;
-	}
-	return (len);
-}
 
 static void	assign_index(t_stack *a)
 {
