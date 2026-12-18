@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: sotto <sotto@student.42.fr>                +#+  +:+       +#+         #
+#    By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 13:36:06 by dinis             #+#    #+#              #
-#    Updated: 2026/12/14 02:37:12 by sotto            ###   ########.fr        #
+#    Updated: 2026/12/18 14:38:16 by dinbarbo         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,6 +33,14 @@ SRCS = main.c \
 	stack/stack_check.c \
 	stack/stack_utils.c \
 	sorting/simple_sort.c \
+	sorting/disorder.c \
+	sorting/medium_sort.c \
+	sorting/complex_sort.c \
+	sorting/run_sort.c \
+	bench/bench.c \
+	bench/bench_utils.c \
+	adaptive.c \
+	
 
 OBJS = $(SRCS:.c=.o)
 

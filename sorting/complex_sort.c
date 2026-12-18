@@ -6,7 +6,7 @@
 /*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:50:46 by dinbarbo          #+#    #+#             */
-/*   Updated: 2026/12/17 11:03:46 by dinbarbo         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:39:29 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ static	int	max_bits(int size)
 	int	bits;
 
 	max_index = size - 1;
+    bits = 0;
 	while ((max_index >> bits) != 0)
 		bits++;
 	return (bits);

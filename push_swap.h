@@ -6,7 +6,7 @@
 /*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 02:33:43 by sotto             #+#    #+#             */
-/*   Updated: 2026/12/18 12:55:42 by dinbarbo         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:16:55 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,6 +129,7 @@ void	simple_sort(t_stack *a, t_stack *b);
 void	medium_sort(t_stack *a, t_stack *b);
 void	complex_sort(t_stack *a, t_stack *b);
 void	adaptive_sort(t_stack *a, t_stack *b);
+void	run_sort(t_stack *a, t_stack *b, t_flags *f);
 
 
 #endif
