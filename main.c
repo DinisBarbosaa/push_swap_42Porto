@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sotto <sotto@student.42.fr>                +#+  +:+       +#+        */
+/*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:11:28 by dinis             #+#    #+#             */
-/*   Updated: 2026/12/14 02:44:27 by sotto            ###   ########.fr       */
+/*   Updated: 2026/12/18 12:48:40 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,24 @@ int	main(int argc, char **argv)
 {
 	t_stack	stack_a;
 	t_stack	stack_b;
+	t_flags	flags;
+	int		skip;
+	double	disorder;
 
 	if (argc < 2)
 		return (0);
 	stack_init(&stack_a);
 	stack_init(&stack_b);
-	parse_args(argc, argv, &stack_a, &stack_b);
-	simple_sort(&stack_a, &stack_b);
+	skip = parse_flags(argc, argv, &flags);
+	if (argc - skip < 2)
+		return (0);
+	parse_args(argc - skip, argv + skip, &stack_a, &stack_b);
+	disorder = compute_disorder(&stack_a);
+	if (!is_sorted(&stack_a))
+		adaptive_sort(&stack_a, &stack_b);
+	if (flags.bench)
+		print_bench(&stack_a, &stack_b, disorder, "Adaptive");
 	free_stack(&stack_a);
+	free_stack(&stack_b);
 	return (0);
 }

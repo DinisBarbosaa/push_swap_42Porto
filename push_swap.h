@@ -6,7 +6,7 @@
 /*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 02:33:43 by sotto             #+#    #+#             */
-/*   Updated: 2026/12/17 11:13:05 by dinbarbo         ###   ########.fr       */
+/*   Updated: 2026/12/18 12:55:42 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,6 @@
 # define MAX_INT 2147483647
 # define MIN_INT -2147483648
 
-typedef struct s_flags
-{
-	int	verbose;
-	int	color;
-}	t_flags;
-
 typedef enum e_op
 {
 	SA,
@@ -46,11 +40,20 @@ typedef enum e_op
 	OP_COUNT
 }	t_op;
 
+typedef enum e_strategy
+{
+	ADAPTIVE,
+	SIMPLE,
+	MEDIUM,
+	COMPLEX
+}	t_strategy;
+
 typedef struct s_flags
 {
-	int	verbose;
-	int	color;
-	int	bench;
+	int	        verbose;
+	int	        color;
+	int	        bench;
+    t_strategy	strategy;
 }	t_flags;
 
 typedef struct s_moves
@@ -84,10 +87,9 @@ void	rotate(t_stack *stack);
 void	reverse_rotate(t_stack *stack);
 
 int		ft_isdigit(char c);
-size_t	ft_strlen(const void	bench_str(const char *s);
+size_t  ft_strlen(const char *s);
 void	bench_nbr(long n);
 void	bench_percent(double disorder);
-void	print_bench(t_stack *a, t_stack *b, double disorder, const char *strat);char *s);
 int		ft_strcmp(const char *s1, const char *s2);
 char	*ft_strdup(const char *s);
 char	*ft_substr(const char *s, unsigned int start, size_t len);
@@ -125,7 +127,7 @@ void	print_bench(t_stack *a, t_stack *b, double disorder, const char *strat);
 
 void	simple_sort(t_stack *a, t_stack *b);
 void	medium_sort(t_stack *a, t_stack *b);
-void	complex_sort(t_stack *a, t_stack *b)
+void	complex_sort(t_stack *a, t_stack *b);
 void	adaptive_sort(t_stack *a, t_stack *b);
 
 
