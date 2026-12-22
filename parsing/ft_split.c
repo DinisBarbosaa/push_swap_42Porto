@@ -55,53 +55,11 @@ static char	*ft_wordlen(char const *s, char c)
 	return (result);
 }
 
-static char	**ft_free(char **result, size_t j)
-{
-	size_t	i;
-
-	i = 0;
-	while (i < j)
-	{
-		free(result[i]);
-		i++;
-	}
-	free(result);
-	return (NULL);
-}
-
 static char	**ft_alloc(char const *s, char c)
 {
 	if (!s)
 		return (NULL);
 	return ((char **)malloc((ft_countwords(s, c) + 1) * sizeof(char *)));
-}
-
-char	**ft_split(char const *s, char c)
-{
-	char	**result;
-	size_t	i;
-	size_t	j;
-
-	result = ft_alloc(s, c);
-	if (!result)
-		return (NULL);
-	i = 0;
-	j = 0;
-	while (s[i])
-	{
-		while (s[i] && s[i] == c)
-			i++;
-		if (s[i] && s[i] != c)
-		{
-			result[j] = ft_wordlen(&s[i], c);
-			if (!result[j])
-				return (ft_free(result, j));
-			j++;
-			i = i + ft_strlen(result[j - 1]);
-		}
-	}
-	result[j] = NULL;
-	return (result);
 }
 
 void	free_split(char **split)
@@ -117,4 +75,32 @@ void	free_split(char **split)
 		i++;
 	}
 	free(split);
+}
+
+char	**ft_split(char const *s, char c)
+{
+	char	**result;
+	size_t	i;
+	size_t	j;
+
+	result = ft_alloc(s, c);
+	i = 0;
+	j = 0;
+	while (result && s[i])
+	{
+		while (s[i] == c)
+			i++;
+		if (!s[i])
+			break ;
+		result[j] = ft_wordlen(&s[i], c);
+		if (!result[j])
+		{
+			free_split(result);
+			return (NULL);
+		}
+		i = i + ft_strlen(result[j++]);
+	}
+	if (result)
+		result[j] = NULL;
+	return (result);
 }

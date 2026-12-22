@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sotto <sotto@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:35:50 by dinbarbo          #+#    #+#             */
-/*   Updated: 2026/12/18 14:55:47 by dinbarbo         ###   ########.fr       */
+/*   Updated: 2026/12/22 02:46:43 by sotto            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static int	count_mistakes(t_node *node)
 {
@@ -30,7 +30,7 @@ static int	count_mistakes(t_node *node)
 
 double	compute_disorder(t_stack *stack)
 {
-	t_node *node;
+	t_node	*node;
 	long	mistake;
 	long	total_pairs;
 
@@ -41,7 +41,7 @@ double	compute_disorder(t_stack *stack)
 	while (node)
 	{
 		mistake += count_mistakes(node);
-        node = node->next;
+		node = node->next;
 	}
 	total_pairs = (long)stack->size * (stack->size - 1) / 2;
 	return ((double)mistake / total_pairs);
