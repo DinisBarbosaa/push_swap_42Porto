@@ -39,8 +39,7 @@ SRCS = main.c \
 	sorting/run_sort.c \
 	bench/bench.c \
 	bench/bench_utils.c \
-	adaptive.c \
-	
+	sorting/adaptive.c
 
 OBJS = $(SRCS:.c=.o)
 

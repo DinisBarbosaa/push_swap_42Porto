@@ -100,4 +100,3 @@ void	simple_sort(t_stack *a, t_stack *b)
 	while (b->size > 0)
 		pa(a, b);
 }
-

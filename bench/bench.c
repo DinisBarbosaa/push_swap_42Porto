@@ -14,8 +14,8 @@
 
 static long	bench_total(int *counts)
 {
-	long total;
-	int	i;
+	long	total;
+	int		i;
 
 	total = 0;
 	i = 0;
@@ -38,6 +38,7 @@ static void	bench_merge(int *counts, t_stack *a, t_stack *b)
 		i++;
 	}
 }
+
 static void	bench_line(int *counts, int from, int to)
 {
 	static const char	*names[OP_COUNT] = {"sa", "sb", "ss", "pa", "pb",

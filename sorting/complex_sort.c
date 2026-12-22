@@ -32,17 +32,16 @@ static void	assign_index(t_stack *a)
 	}
 }
 
-static	int	max_bits(int size)
+static int	max_bits(int size)
 {
 	int	max_index;
 	int	bits;
 
 	max_index = size - 1;
-    bits = 0;
+	bits = 0;
 	while ((max_index >> bits) != 0)
 		bits++;
 	return (bits);
-	
 }
 
 static void	radix_pass(t_stack *a, t_stack *b, int size, int bit)
@@ -59,7 +58,7 @@ static void	radix_pass(t_stack *a, t_stack *b, int size, int bit)
 		i++;
 	}
 	while (b->size > 0)
-		pa(a, b);	
+		pa(a, b);
 }
 
 void	complex_sort(t_stack *a, t_stack *b)

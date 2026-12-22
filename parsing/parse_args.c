@@ -85,7 +85,7 @@ void	parse_args(int argc, char **argv, t_stack *stack, t_stack *stack_b)
 	i = 1;
 	while (i < argc)
 	{
-        if (!has_content(argv[i]))
+		if (!has_content(argv[i]))
 			error_exit(stack, stack_b);
 		args = ft_split(argv[i], ' ');
 		if (!args)

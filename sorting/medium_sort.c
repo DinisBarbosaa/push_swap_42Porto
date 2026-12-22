@@ -6,7 +6,7 @@
 /*   By: dinbarbo <dinbarbo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 11:39:58 by dinbarbo          #+#    #+#             */
-/*   Updated: 2026/12/16 11:59:11 by dinbarbo         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:26:32 by dinbarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,6 +110,7 @@ static void	push_max_to_a(t_stack *a, t_stack *b)
 void	medium_sort(t_stack *a, t_stack *b)
 {
 	int	range;
+	int	root;
 
 	if (is_sorted(a))
 		return ;
@@ -118,10 +119,10 @@ void	medium_sort(t_stack *a, t_stack *b)
 		simple_sort(a, b);
 		return ;
 	}
-	if (a->size <= 100)
-		range = 15;
-	else
-		range = 35;
+	root = 1;
+	while (root <= (a->size - 1) / root)
+		root++;
+	range = (root * 3 + 1) / 2;
 	push_chunks_to_b(a, b, range);
 	push_max_to_a(a, b);
 }
